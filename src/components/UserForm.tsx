@@ -4,13 +4,28 @@ import type { FormProps } from '../type/prop.type';
 
 
 
-const UserForm = ({ setUser }: FormProps) => {
+const UserForm = ({ setUser, userEdit, setUserEdit }: FormProps) => {
     const [form] = Form.useForm();
 
+    // const EditUserData = JSON.parse(JSON.stringify(userEdit))
+    if (userEdit) {
+        form.setFieldsValue({ name: userEdit.name, email: userEdit.email });
+    }
+
     const handleFinish = (values: User) => {
-        const newUser = { ...values, id: Date.now() }
-        setUser(prev => [...prev, newUser])
-        console.log(newUser)
+        if (userEdit) {
+            form.setFieldsValue({ name: userEdit.name, email: userEdit.email });
+            const updateUser = { ...userEdit, ...values }
+            setUser(prev => prev.map(u => u.id === userEdit.id ? updateUser : u));
+            console.log(userEdit)
+            setUserEdit(null)
+        }
+
+        else {
+            const newUser = { ...values, id: Date.now() }
+            setUser(prev => [...prev, newUser])
+            console.log(newUser)
+        }
         form.resetFields();
     };
 
@@ -27,8 +42,8 @@ const UserForm = ({ setUser }: FormProps) => {
                 <Input placeholder="Email" />
             </Form.Item>
             <Form.Item>
-                <Button htmlType="submit" type="primary">
-                    Add
+                <Button type="primary" htmlType="submit">
+                    {userEdit ? "Update User" : "Add User"}
                 </Button>
             </Form.Item>
         </Form>

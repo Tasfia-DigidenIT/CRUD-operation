@@ -1,19 +1,21 @@
-import { Space, Table, type TableColumnsType } from 'antd';
+import { Button, Space, Table, type TableColumnsType } from 'antd';
 import type { User } from '../type/user.type';
 import type { TableProps } from '../type/prop.type';
 
 
-export const UserTable = ({ users }: TableProps) => {
+export const UserTable = ({ users, onEdit, onDelete }: TableProps) => {
+
+
     const columns: TableColumnsType<User> = [
         { title: 'Name', dataIndex: 'name' },
         { title: 'Email', dataIndex: 'email' },
         {
             title: 'Action',
             key: 'áction',
-            render: (_, data) => (
+            render: (_, record) => (
                 <Space>
-                    <button >Edit</button>
-                    <button>Delete</button>
+                    <Button color="cyan" variant="filled" onClick={() => onEdit(record)}>Edit</Button>
+                    <Button color="danger" variant="filled" onClick={() => onDelete(record.id)}>Delete</Button>
                 </Space>
             )
         }
