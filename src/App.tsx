@@ -5,6 +5,7 @@ import UserForm from './components/UserForm'
 import { UserTable } from './components/UserTable'
 import type { User } from './type/user.type'
 import { Input, Select, Space } from 'antd'
+import Home from './pages/home/Home'
 
 function App() {
   const [users, setUsers] = useState<User[]>([])
@@ -29,16 +30,19 @@ function App() {
 
   return (
     <>
-      <Space wrap direction="horizontal" className='!m-6'>
-        <Input className='!w-full' size="large" value={search} onChange={(e) => setSearch(e.target.value)} ></Input>
-        <Select className='!w-60' mode="multiple" allowClear value={emailFilter} onChange={(check) => setEmailFilter(check as string[])} options={[
-          { value: '@gmail.com', label: '@gmail.com' },
-          { value: '@yahoo.com', label: '@yahoo.com' },
-          { value: '@outlook.com', label: '@outlook.com' },
-        ]}></Select>
-      </Space>
-      <UserForm setUser={setUsers} userEdit={userEdit} setUserEdit={setUserEdit} />
-      <UserTable users={filterUser} onEdit={handleEdit} onDelete={handleDelete} />
+      <div className='mx-auto max-w-7xl'>
+        <Space wrap direction="horizontal" className='!m-6'>
+          <Input className='!w-full' size="large" value={search} onChange={(e) => setSearch(e.target.value)} ></Input>
+          <Select className='!w-60' mode="multiple" allowClear value={emailFilter} onChange={(check) => setEmailFilter(check as string[])} options={[
+            { value: '@gmail.com', label: '@gmail.com' },
+            { value: '@yahoo.com', label: '@yahoo.com' },
+            { value: '@outlook.com', label: '@outlook.com' },
+          ]}></Select>
+        </Space>
+        <UserForm setUser={setUsers} userEdit={userEdit} setUserEdit={setUserEdit} />
+        <UserTable users={filterUser} onEdit={handleEdit} onDelete={handleDelete} />
+        <Home></Home>
+      </div>
     </>
   )
 }
